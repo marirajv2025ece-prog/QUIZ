@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuizTime</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 420px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .options label {
+            display: block;
+            background: #f2f2f2;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .options label:hover {
+            background: #e0e0e0;
+        }
+
+        #nextBtn {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            background: #2575fc;
+            color: white;
+            border-radius: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #nextBtn:hover {
+            background: #1256c4;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>QuizTime</h2>
+    <p id="question"></p>
+
+    <div class="options">
+        <label><input type="radio" name="option" value="0"> <span id="opt1"></span></label>
+        <label><input type="radio" name="option" value="1"> <span id="opt2"></span></label>
+        <label><input type="radio" name="option" value="2"> <span id="opt3"></span></label>
+        <label><input type="radio" name="option" value="3"> <span id="opt4"></span></label>
+    </div>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+    let quiz = [
+        {
+            question: "Which language runs in a web browser?",
+            options: ["C", "Python", "JavaScript", "Java"],
+            answer: 2
+        },
+        {
+            question: "What does HTML stand for?",
+            options: ["Hyper Trainer Marking Language", "Hyper Text Markup Language", "High Text Machine Language", "None"],
+            answer: 1
+        },
+        {
+            question: "CSS is used for?",
+            options: ["Styling webpages", "Connecting database", "Game development", "None"],
+            answer: 0
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        document.getElementById("question").innerHTML = quiz[index].question;
+        document.getElementById("opt1").innerHTML = quiz[index].options[0];
+        document.getElementById("opt2").innerHTML = quiz[index].options[1];
+        document.getElementById("opt3").innerHTML = quiz[index].options[2];
+        document.getElementById("opt4").innerHTML = quiz[index].options[3];
+    }
+
+    loadQuestion();
+
+    function nextQuestion() {
+        let selected = document.querySelector('input[name="option"]:checked');
+
+        if (!selected) {
+            alert("Please select an option!");
+            return;
+        }
+
+        let answer = parseInt(selected.value);
+
+        if (answer === quiz[index].answer) {
+            score++;
+        }
+
+        selected.checked = false;
+        index++;
+
+        if (index === quiz.length) {
+            document.getElementById("result").innerHTML =
+                "🎉 Quiz Completed!<br> Your Score: " + score + "/" + quiz.length;
+            document.getElementById("nextBtn").style.display = "none";
+            document.querySelector(".options").style.display = "none";
+            document.getElementById("question").style.display = "none";
+            return;
+        }
+
+        loadQuestion();
+    }
+</script>
+
+</body>
+</html>
